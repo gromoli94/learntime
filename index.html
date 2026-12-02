@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LearnTIME @ CBMS 2027</title>
+<meta name="description" content="LearnTIME – Special Track on Learning Time in Medicine: Generative and Physics-Informed AI for Clinical Decision Support at IEEE CBMS 2027, Rome, 23–25 June 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600;6..72,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal academic call, clear and calm, every fact once.
+   IDEA: a longitudinal patient chart – sparse, irregular visits joined by a learned trajectory and a forecast.
+   PICTURE: hero SVG of irregular scan points, a continuous curve, and a widening probabilistic forecast band.
+   COLOUR and TYPE: deep teal field, white ground, ink text, coral accent for dates and forecast; Newsreader + Inter.
+   LAYOUT: sticky section links, teal hero band, then alternating white bands; organisers as cards, PC as a table. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1416);--ink:light-dark(#14191c,#e7eff0);--mute:light-dark(#4d5b60,#9fb2b6);
+ --teal:#1f8f7c;--deep:light-dark(#0f5b55,#9fe3d2);--mint:light-dark(#bfe8dc,#123a35);--mintink:light-dark(#0e3f3a,#dff5ee);--mintsub:light-dark(#2f6f66,#9fd3c6);--teal2:light-dark(#f0faf6,#0f201d);--line:light-dark(#d5e7e1,#22393d);--acc:light-dark(#b8326a,#ff86b0);--hl:light-dark(#b8326a,#ff86b0);--card:light-dark(#ffffff,#10201f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.draw{animation:none!important;stroke-dashoffset:0!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Newsreader,Georgia,serif;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:18px}
+h3{font-size:20px;margin-bottom:6px}
+a{color:inherit;text-decoration-color:var(--acc);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:4px}
+p{margin:0 0 14px;max-width:70ch}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.alt{background:var(--teal2)}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--deep);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:0 max(5vw,16px);max-width:none}
+nav .brand{font:700 21px Newsreader,Georgia,serif;white-space:nowrap;padding:16px 0;text-decoration:none}
+nav .brand span{color:var(--acc)}
+nav .links{display:flex;gap:4px;margin-left:auto}
+nav .links a{padding:16px 10px;text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap;opacity:.88}
+nav .links a:hover{opacity:1;text-decoration:underline}
+
+/* hero */
+.hero{background:var(--mint);color:var(--mintink);padding:clamp(36px,5vw,72px) max(5vw,16px) clamp(40px,5vw,64px)}
+.hero .wrap{max-width:1180px}
+.hero h1{max-width:24ch}
+.kicker{font-weight:600;font-size:15px;color:var(--mintsub);margin-bottom:14px}
+.hero h1{font-size:clamp(36px,4.8vw,58px);font-weight:600;margin-bottom:24px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);margin:18px 0 22px;color:#e3f1f1;max-width:46ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin:0;padding:0;list-style:none;font-size:15px}
+.facts b{display:block;font-size:12.5px;font-weight:600;color:var(--mintsub)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none;font-size:15px}
+.btn.pri{background:var(--acc);color:#1b0d09}
+.btn.sec{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.fig{position:relative;min-height:340px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 2.4s ease-out .3s forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+
+/* dates */
+.dates{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:2px solid var(--ink);margin-top:8px}
+.date{padding:18px 18px 18px 0;border-right:1px solid var(--line)}
+.date:last-child{border-right:0}
+.date+.date{padding-left:18px}
+.date .d{font:600 clamp(24px,2.6vw,32px)/1.05 Newsreader,Georgia,serif;white-space:nowrap}
+.date .l{color:var(--mute);font-size:14.5px;margin-top:6px}
+.date.hot .d{color:var(--acc)}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+
+/* cfp + topics */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.topics{display:grid;gap:0;margin-top:6px}
+.topic{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:22px 0;border-top:1px solid var(--line)}
+.topic>svg{width:44px;height:44px}
+.shot{display:block;width:100%;max-width:680px;height:auto;margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px}
+.anim{max-width:880px;margin:4px auto 40px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px}
+.anim>svg{display:block;width:100%;height:auto}
+.actl{display:flex;gap:8px;align-items:center;margin-top:8px}
+.actl button{min-height:40px;min-width:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer;display:inline-grid;place-items:center}
+.actl button:hover{border-color:var(--teal)}
+#lt-dots{display:flex;gap:6px;flex:1}#lt-dots button{flex:1}
+#lt-dots button.on{border-color:var(--acc);color:var(--acc)}
+.topic p{margin:0;color:var(--mute)}
+.hl{color:var(--hl);font-weight:600}
+.lead{font-size:18px}
+
+/* submission */
+.subgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:22px 0}
+.ptype{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.ptype .n{font:600 34px/1 Newsreader,Georgia,serif;color:var(--teal)}
+:root[data-theme=dark] .ptype .n{color:#6fc4c9}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ptype .n{color:#6fc4c9}}
+.ptype .n small{font-size:16px;font-weight:600;margin-left:4px}
+.ptype p{margin:8px 0 0;color:var(--mute);font-size:15px}
+ol.steps{padding-left:22px;max-width:75ch}
+ol.steps li{margin-bottom:10px}
+
+/* people */
+.orgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.org{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.av{width:56px;height:56px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:600 20px Newsreader,Georgia,serif;margin-bottom:14px}
+.org .aff{color:var(--mute);font-size:14.5px;margin-bottom:10px}
+.org p{font-size:15px;margin-bottom:10px}
+.org a{font-size:14.5px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);padding:10px 12px;border-bottom:2px solid var(--ink)}
+td{padding:12px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600;white-space:nowrap}
+
+footer{background:var(--mint);color:var(--mintink);font-size:14.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between}
+footer a{color:var(--deep)}
+
+@media(max-width:900px){
+ nav .links{display:none}
+ .hero .wrap,.two{grid-template-columns:minmax(0,1fr)}
+ .fig{min-height:260px}
+ .dates{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .date{border-right:0;border-bottom:1px solid var(--line);padding-left:0!important}
+ .subgrid,.orgs{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:500}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav aria-label="Sections">
+ <div class="wrap">
+  <a class="brand" href="#top">Learn<span>TIME</span></a>
+  <div class="links scroll">
+   <a href="#scope">Scope</a><a href="#cfp">Call for Papers</a><a href="#organisers">Organizing Committee</a><a href="#pc">Program Committee</a><a href="#submission">Submission</a><a href="#contact">Contact</a>
+  </div>
+ </div>
+</nav>
+
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="kicker">Special Track at IEEE CBMS 2027 · 40th IEEE International Symposium on Computer-Based Medical Systems</div>
+   <h1>Learning Time in Medicine: Generative and Physics-Informed AI for Clinical Decision Support</h1>
+   <ul class="facts">
+    <li><b>When</b>23–25 June 2027</li>
+    <li><b>Where</b>Rome, Italy · Università Campus Bio-Medico di Roma</li>
+    <li><b>Paper deadline</b>20 January 2027</li>
+    <li><b>Conference website</b><a href="https://2027.cbms-conference.org/">2027.cbms-conference.org</a></li>
+   </ul>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="scope">
+ <div class="wrap">
+  <p class="lead" style="max-width:none;margin-bottom:28px">The focus of LearnTIME is <span style="color:var(--hl);font-weight:600">longitudinal disease modelling</span>: representing how the condition of a patient evolves, forecasting its future course, and translating these forecasts into support for clinical decisions.</p>
+  <div class="anim">
+   <svg viewBox="0 10 680 334" role="img" aria-label="Animated illustration of the five LearnTIME topics"><g id="lt-sc"></g></svg>
+   <div class="actl"><button type="button" id="lt-pp" aria-label="Pause"></button><div id="lt-dots"></div></div>
+  </div>
+  <h2>Scope and Objectives</h2>
+  <div class="two">
+   <div>
+    <p>LearnTIME investigates the general problem of modelling temporal dynamics in sparse, irregularly sampled sequences of medical data. Clinical decisions depend on how the condition of a patient evolves, not only on what a single examination shows. Medical longitudinal data are sparse, irregularly sampled, and heterogeneous across centres. LearnTIME brings together representation learning and generative modelling, including diffusion and flow-matching models, neural ODEs/SDEs and world models, to <span style="color:var(--hl);font-weight:600">represent and forecast the evolution of clinical conditions from medical longitudinal data</span>. As a complementary and recommended direction, the track encourages physics-informed and mechanistic approaches, embedded in or combined with these methods.</p>
+   </div>
+   <div>
+    <p>Rather than focusing on isolated algorithmic novelties, LearnTIME aims to address the systemic challenge of integrating temporal AI into clinical workflows. We specifically target contributions that translate generative and physics-informed models into actionable Computer-Based Medical Systems for chronic disease management (e.g., neurodegeneration and oncology). The unifying theme is the operationalization of these models to handle real-world clinical constraints, such as sparse, missing, and irregularly sampled multimodal data, to directly <span style="color:var(--hl);font-weight:600">support dynamic clinical decision-making</span>.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="cfp">
+ <div class="wrap">
+  <h2>Call for Papers</h2>
+  <p>The Special Track on Learning Time in Medicine: Generative and Physics-Informed AI for Clinical Decision Support at IEEE CBMS 2027 invites original contributions on computational methods that represent, forecast and measure clinical progression over time. While specialized medical imaging venues often emphasize architectural advances for spatial image analysis, LearnTIME targets the informatics and systems-level challenges of longitudinal patient modelling.</p>
+  <p>By addressing data sparsity, temporal irregularity, and cross-modal alignment, the track bridges representation learning and translational clinical informatics and welcomes methodological and application-oriented studies addressing longitudinal imaging and multimodal clinical data in oncology, neurodegeneration, cardiovascular, respiratory and other diseases. <span>Submissions should make explicit the temporal clinical question they address (e.g., how a condition progresses, or how it would respond to an intervention) and how the proposed method can inform clinical decision-making.</span></p>
+  <p class="lead" style="margin-top:10px">Topics of interest include, but are not limited to:</p>
+  <div class="topics" id="topics"></div>
+ </div>
+</section>
+
+<section class="band" id="organisers">
+ <div class="wrap">
+  <h2>Organizing Committee</h2>
+  <div class="orgs" id="orgs"></div>
+ </div>
+</section>
+
+<section class="band alt" id="pc">
+ <div class="wrap">
+  <h2>Program committee</h2>
+  <table class="stack">
+   <thead><tr><th>Name</th><th>Department</th><th>Institution</th></tr></thead>
+   <tbody id="pcrows"></tbody>
+  </table>
+ </div>
+</section>
+
+<section class="band" id="submission">
+ <div class="wrap">
+  <h2>Submission instructions</h2>
+  <p>Papers submitted to LearnTIME follow the official IEEE CBMS 2027 submission guidelines and are reviewed with the same procedure and acceptance criteria as the main conference. Visit <a href="https://2027.cbms-conference.org/call-for-papers">https://2027.cbms-conference.org/call-for-papers</a> for more information.</p>
+ </div>
+</section>
+
+<footer class="band" id="contact">
+ <div class="wrap">
+  <div>
+   <h2 style="color:var(--mintink);font-size:28px">Contact</h2>
+   <p>For questions about the special track, write to Giulia Romoli: <a href="mailto:giulia.romoli@umu.se">giulia.romoli@umu.se</a></p>
+   <p>For general conference questions: <a href="mailto:contact@cbms-conference.org">contact@cbms-conference.org</a></p>
+  </div>
+  <div>
+   <p><a href="https://2027.cbms-conference.org/">IEEE CBMS 2027</a> · 23–25 June 2027 · Rome, Italy</p>
+   <p>Venue: Università Campus Bio-Medico di Roma, Via Álvaro del Portillo 21, 00128 Roma</p>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const T="#0d5c63",C="#ff6a4d",G="#2f9e5a",P="#b8326a",DK="#10181b",GR="#5b6a70",LT="#c9d3d6",TX="var(--ink)",T2="var(--mute)";
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a));
+const mix=(h1,h2,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const a=p(h1),b=p(h2);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,'0')).join('');};
+const F=`<rect width="54" height="54" rx="6" fill="${DK}"/>`;
+function ai(cx,cy,r,a){if(a<=0)return'';const ON=['#1f6f86','#f07c3a','#12324a','#8fc1d4','#1f6f86','#f07c3a','#12324a','#8fc1d4'];let s=`<circle cx="${cx}" cy="${cy}" r="${r*1.22}" fill="#fff"/>`,o=[];
+ for(let i=0;i<8;i++){const an=-Math.PI/2+i*Math.PI/4;o.push([cx+r*Math.cos(an),cy+r*Math.sin(an)]);}
+ let p='';for(let i=0;i<8;i++){const j=(i+1)%8;p+=`M${o[i][0]} ${o[i][1]}L${o[j][0]} ${o[j][1]}`;}
+ s+=`<path d="${p}" stroke="#b7c6cf" stroke-width="${Math.max(.5,r*.07)}" fill="none"/>`;
+ o.forEach((q,i)=>s+=`<circle cx="${q[0]}" cy="${q[1]}" r="${r*.15}" fill="${ON[i]}"/>`);
+ s+=`<circle cx="${cx}" cy="${cy}" r="${r*.76}" fill="#1f6f86" stroke="#fff" stroke-width="${r*.07}"/><text x="${cx}" y="${cy+r*.36}" text-anchor="middle" style="fill:#fff;font-size:${(r*1.02).toFixed(1)}px;font-weight:600">AI</text>`;
+ return `<g opacity="${a}">${s}</g>`;}
+function ct(p,o={}){const r=o.r!=null?o.r:1.6+3.6*p;let s=F+`<ellipse cx="27" cy="29" rx="23" ry="17" fill="${GR}"/><ellipse cx="17" cy="28" rx="8" ry="12" fill="${DK}"/><ellipse cx="37" cy="28" rx="8" ry="12" fill="${DK}"/><rect x="25" y="34" width="4" height="8" rx="2" fill="${LT}"/>`;
+ if(o.weird){s+=`<circle cx="36" cy="22" r="${r*0.6}" fill="#f2f2f2"/><circle cx="41" cy="28" r="${r*0.45}" fill="#f2f2f2"/><circle cx="16" cy="33" r="${r*0.35}" fill="#f2f2f2"/>`}else s+=`<circle cx="38" cy="23" r="${r}" fill="#f2f2f2"/>`;return s;}
+function heart(p){const inner=6+6*p,outer=Math.max(inner+3,15+1.5*p);return F+`<ellipse cx="27" cy="28" rx="24" ry="20" fill="#3e4a4e"/><path d="M${27-outer} 22 q-9 6 -2 16 q6 -6 3 -16z" fill="#c9d3d6"/><circle cx="29" cy="28" r="${outer}" fill="#7d898d"/><circle cx="29" cy="28" r="${inner}" fill="#eef3f4"/>`;}
+function mri(p){const r=(a,b)=>a+(b-a)*p;return F+`<ellipse cx="27" cy="27" rx="19" ry="22" fill="#8c989c"/><ellipse cx="27" cy="27" rx="15" ry="18" fill="#b6c0c3"/><path d="M${r(24,21)} 20 q3 ${r(6,9)} 0 ${r(14,16)} M${r(30,33)} 20 q-3 ${r(6,9)} 0 ${r(14,16)}" stroke="${DK}" stroke-width="${r(2.5,5)}" fill="none" stroke-linecap="round"/>`;}
+function fib(p){let s=F+`<ellipse cx="27" cy="29" rx="23" ry="17" fill="${GR}"/><ellipse cx="17" cy="28" rx="8" ry="12" fill="${DK}"/><ellipse cx="37" cy="28" rx="8" ry="12" fill="${DK}"/>`;const n=Math.round(2+8*p);for(let i=0;i<n;i++){const x=i%2?37:17,y=19+((i*7)%18);s+=`<path d="M${x-5} ${y} q2.5 -3 5 0 t5 0" stroke="#aeb9bc" stroke-width="1.3" fill="none"/>`;}return s;}
+function chart(p){const pts=[0,1,2,3,4,5].map(i=>[9+i*7.2,40-((i*13+p*40)%17)-p*10]);return `<rect width="54" height="54" rx="6" fill="#f6f8f8" stroke="${LT}"/><path d="M8 8 V46 H48" stroke="${LT}" stroke-width="1.2" fill="none"/>${[0,1,2,3,4].map(i=>`<rect x="${11+i*7.5}" y="${46-(6+((i*5+p*12)%12))}" width="4" height="${6+((i*5+p*12)%12)}" rx="1" fill="#c6d6d8"/>`).join('')}<path d="${pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join('')}" stroke="${T}" stroke-width="1.8" fill="none"/>${pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="1.6" fill="${T}"/>`).join('')}`;}
+const LES=[[18,18],[36,36],[14,34],[40,20],[24,40],[32,14],[20,28],[42,30]];
+const VES="M37 25 C28 18 18 14 8 16 M37 25 C30 32 20 38 9 38 M37 25 C33 14 26 8 20 6 M37 25 C34 36 30 44 26 49 M28 19 C25 24 22 26 18 27 M30 33 C31 38 34 41 38 43";
+function fundus(n,o={}){let s=`<rect width="54" height="54" rx="6" fill="#0e0f10"/><circle cx="27" cy="27" r="23" fill="${o.bright?'#e39a5c':'#cf7d47'}"/><circle cx="37" cy="25" r="4.5" fill="#f5dfa6"/><path d="${VES}" stroke="#8a2f1f" stroke-width="1.3" fill="none"/>`;for(let i=0;i<n;i++)s+=`<circle cx="${LES[i][0]}" cy="${LES[i][1]}" r="1.8" fill="${i%2?'#f7e08a':'#7a1d12'}"/>`;return s;}
+let SPK='';{let s=7;const R=()=>{s=(s*16807)%2147483647;return s/2147483647;};for(let i=0;i<70;i++){const a=R()*6.283,r=Math.sqrt(R())*22;SPK+=`<circle cx="${(27+r*Math.cos(a)).toFixed(1)}" cy="${(27+r*Math.sin(a)).toFixed(1)}" r="${(0.35+R()*0.55).toFixed(2)}" fill="#c9d3d6" opacity="${(0.25+R()*0.5).toFixed(2)}"/>`;}}
+function diffmap(nf){let s=`<rect width="54" height="54" rx="6" fill="#0c1214"/><circle cx="27" cy="27" r="23" fill="#1a2327"/>`;
+ [21,17,13,9].forEach((r,i)=>s+=`<circle cx="${33-i}" cy="${22-i}" r="${r}" fill="#e39a5c" opacity="${(0.06*nf).toFixed(3)}"/>`);
+ s+=`<g opacity="${(nf*0.85).toFixed(2)}"><path d="${VES}" stroke="#9fb0b6" stroke-width="0.55" fill="none" transform="translate(0.9,0.6)"/><path d="${VES}" stroke="#5d6e74" stroke-width="0.55" fill="none" transform="translate(-0.6,-0.4)"/><circle cx="37" cy="25" r="4.8" fill="none" stroke="#9fb0b6" stroke-width="0.6"/>${SPK}</g>`;
+ s+=`<circle cx="27" cy="27" r="23" fill="none" stroke="#2c393e" stroke-width="0.8"/>`;
+ [3,4,5,6].forEach(i=>{const[x,y]=LES[i];s+=`<circle cx="${x}" cy="${y}" r="5.4" fill="#5fd08a" opacity="0.18"/><circle cx="${x}" cy="${y}" r="3.4" fill="#5fd08a" opacity="0.35"/><circle cx="${x}" cy="${y}" r="1.8" fill="#bff0cf"/><circle cx="${x}" cy="${y}" r="4.2" fill="none" stroke="#5fd08a" stroke-width="0.9"/>`;});
+ return s;}
+function card(x,y,s,inner,o={}){const a=o.a==null?1:o.a;if(a<=0)return'';const k=0.85+0.15*a,sc=s/54*k,off=s*(1-k)/2;let b='';
+ const bc=o.gen?(o.border||G):o.border;
+ if(bc)b=`<rect x="-3" y="-3" width="60" height="60" rx="8" fill="none" stroke="${bc}" stroke-width="${2*54/s}" ${o.gen?`stroke-dasharray="${5*54/s} ${4*54/s}"`:''}/>`;
+ let g=`<g transform="translate(${x+off},${y+off}) scale(${sc})" opacity="${a}">${inner}${b}</g>`;
+ if(o.gen){const r=Math.max(8,Math.min(13,s*0.17));g+=ai(x+s-2,y+2,r,a);}
+ return g;}
+function tx(x,y,s,o={}){return `<text x="${x}" y="${y}" text-anchor="${o.anc||'middle'}" style="fill:${o.c||T2};font-size:${o.fs||12}px;font-weight:${o.w||400}${o.ff?';font-family:'+o.ff:''}" opacity="${o.a==null?1:o.a}">${s}</text>`;}
+function head(x,y,ang,c){return `<path d="M${x} ${y} l${-8*Math.cos(ang-0.45)} ${-8*Math.sin(ang-0.45)} M${x} ${y} l${-8*Math.cos(ang+0.45)} ${-8*Math.sin(ang+0.45)}" stroke="${c}" stroke-width="1.4" fill="none"/>`;}
+function arr(x1,y1,x2,y2,a,c){if(a<=0)return'';c=c||T2;const ang=Math.atan2(y2-y1,x2-x1),ex=x1+(x2-x1)*a,ey=y1+(y2-y1)*a;return `<line x1="${x1}" y1="${y1}" x2="${ex}" y2="${ey}" stroke="${c}" stroke-width="1.4"/>`+(a>0.95?head(x2,y2,ang,c):'');}
+function arr2(x1,y1,x2,y2,a,c){if(a<=0)return'';const ang=Math.atan2(y2-y1,x2-x1);return `<g opacity="${a}"><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="1.6"/>${head(x2,y2,ang,c)}${head(x1,y1,ang+Math.PI,c)}</g>`;}
+function timeArrow(y,a){return `<g opacity="${a}"><line x1="30" x2="650" y1="${y}" y2="${y}" stroke="${T2}"/><path d="M650 ${y} l-8 -4.5 v9z" fill="${T2}"/>${tx(650,y+16,'time',{anc:'end'})}</g>`;}
+function legend(a){return `<g opacity="${a}"><rect x="30" y="4" width="12" height="12" rx="3" fill="none" stroke="${T}" stroke-width="2"/>${tx(48,14,'observed',{anc:'start',fs:11})}<rect x="120" y="4" width="12" height="12" rx="3" fill="none" stroke="${G}" stroke-width="2" stroke-dasharray="3 2"/>${tx(138,14,'generated by the model',{anc:'start',fs:11})}</g>`;}
+
+const scenes=[
+{t:"Generative and Predictive Modelling of Spatio-temporal Dynamics",d:t=>{
+ let g=timeArrow(284,seg(t,0,.1));const S=74,y=125;
+ g+=card(30,y,S,heart(0),{a:seg(t,.02,.12),border:T})+card(250,y,S,heart(.4),{a:seg(t,.08,.18),border:T});
+ g+=tx(67,y+S+20,'visit 1',{a:seg(t,.02,.12)})+tx(287,y+S+20,'visit 2',{a:seg(t,.08,.18)});
+ g+=card(140,y,S,heart(.2),{a:seg(t,.22,.34),gen:1})+tx(177,y+S+20,'interpolated',{c:G,a:seg(t,.22,.34)});
+ const aa=seg(t,.4,.52);
+ g+=arr(330,y+37,395,75,aa)+arr(330,y+37,395,215,aa);
+ g+=card(405,40,S,heart(1),{a:seg(t,.52,.64),gen:1})+tx(495,75,'forecast',{anc:'start',c:G,a:seg(t,.52,.64)})+tx(495,92,'no therapy',{anc:'start',c:TX,a:seg(t,.52,.64)});
+ g+=card(405,180,S,heart(.6-.45*seg(t,.66,.88)),{a:seg(t,.58,.7),gen:1})+tx(495,215,'forecast',{anc:'start',c:G,a:seg(t,.58,.7)})+tx(495,232,'with therapy',{anc:'start',c:TX,a:seg(t,.58,.7)});
+ return g;}},
+{t:"Physics-informed neural networks and hybrid models",d:t=>{
+ const S=64;let g=timeArrow(282,seg(t,0,.1));
+ g+=card(20,108,S,ct(0),{a:seg(t,0,.1),border:T})+card(100,108,S,ct(.25),{a:seg(t,.05,.15),border:T})+tx(92,195,'observed visits',{a:seg(t,.05,.15)});
+ g+=arr(170,140,200,85,seg(t,.18,.26))+arr(170,140,200,225,seg(t,.18,.26));
+ [210,295,380].forEach((x,i)=>{const a=seg(t,.25+i*.12,.35+i*.12);
+  g+=card(x,52,S,ct(0,{r:[3.8,2.2,4.6][i],weird:i>0}),{a,gen:1,border:C});
+  g+=card(x,198,S,ct(.4+.2*(i+1)),{a,gen:1});});
+ const la=seg(t,.2,.3),z=seg(t,.65,.75);
+ g+=tx(480,74,'purely data-driven',{anc:'start',c:TX,w:500,a:la})+tx(480,96,'implausible',{anc:'start',c:C,w:600,fs:15,a:z});
+ g+=tx(480,220,'physics-informed',{anc:'start',c:TX,w:500,a:la})+tx(480,242,'plausible',{anc:'start',c:G,w:600,fs:15,a:z});
+ return g;}},
+{t:"Learning Representations of Change",d:t=>{
+ const S=54;let g='';const ys=[44,104,164,224];
+ ys.forEach((y,i)=>{g+=card(20,y,S,mri(i/3),{a:seg(t,.02+i*.04,.1+i*.04),border:T});});
+ const ea=seg(t,.18,.26);
+ g+=`<path d="M120 76 L200 116 L200 206 L120 246Z" fill="${T}" opacity="${ea}"/>`+tx(160,166,'encoder',{c:'#fff',a:ea});
+ ys.forEach((y,i)=>{g+=arr(80,y+27,118,91+i*45,seg(t,.2,.28));});
+ const la=seg(t,.26,.34);
+ g+=`<rect x="250" y="24" width="400" height="268" rx="12" fill="none" stroke="${T2}" stroke-dasharray="3 4" opacity="${la}"/>`+tx(262,44,'latent space',{anc:'start',a:la});
+ g+=arr(202,161,246,161,la);
+ const c0=[450,155],pa=[[320,235],[400,190],[490,155],[590,85]];
+ const ba=seg(t,.34,.44),sp=seg(t,.56,.76),sp2=sp*sp*(3-2*sp);
+ if(sp2<=0.001){g+=`<circle cx="${c0[0]}" cy="${c0[1]}" r="${26*ba}" fill="${C}" opacity="${ba}"/>`;}
+ else{pa.forEach((p,i)=>{const x=c0[0]+(p[0]-c0[0])*sp2,y=c0[1]+(p[1]-c0[1])*sp2,r=26-(26-9)*sp2-(i%2)*2*(1-sp2);g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${mix(C,G,sp2)}"/>`;});}
+ const l1=seg(t,.4,.48)*(1-seg(t,.52,.58));
+ g+=tx(450,205,'static encoder: change collapses',{c:TX,fs:13,a:l1});
+ const ar=seg(t,.78,.88);
+ pa.forEach((p,i)=>{if(i>0)g+=arr(pa[i-1][0]+(p[0]-pa[i-1][0])*0.18,pa[i-1][1]+(p[1]-pa[i-1][1])*0.18,pa[i-1][0]+(p[0]-pa[i-1][0])*0.8,pa[i-1][1]+(p[1]-pa[i-1][1])*0.8,ar,G);});
+ g+=tx(450,272,'time-aware representation',{c:G,w:600,fs:13,a:seg(t,.76,.86)});
+ return g;}},
+{t:"Learning from Sparse and Irregular Trajectories",d:t=>{
+ const X=m=>40+24*m,S=54;let g=timeArrow(282,seg(t,0,.1));
+ g+=tx(20,64,'imaging',{anc:'start',c:TX,w:600,a:seg(t,0,.1)})+tx(20,204,'clinical data',{anc:'start',c:TX,w:600,a:seg(t,0,.1)});
+ const im=[0,7,22],li=[2,4.6,16.6,19.5];
+ im.forEach((m,i)=>g+=card(X(m),76,S,fib(m/22),{a:seg(t,.05+i*.06,.13+i*.06),border:T})+tx(X(m)+27,148,'month '+m,{fs:11,a:seg(t,.05+i*.06,.13+i*.06)}));
+ li.forEach((m,i)=>g+=card(X(m),214,S,chart(m/22),{a:seg(t,.08+i*.05,.16+i*.05),border:T}));
+ const ma=seg(t,.3,.4);
+ g+=`<rect x="${X(14)}" y="76" width="${S}" height="${S}" rx="6" fill="none" stroke="${T2}" stroke-dasharray="4 4" opacity="${ma*(1-seg(t,.6,.66))}"/>`+tx(X(14)+27,108,'missing',{fs:11,a:ma*(1-seg(t,.6,.66))});
+ [2,4.6,10.2,14,16.6,19.5].forEach((m,i)=>{g+=card(X(m)+8,84,38,fib(m/22),{a:seg(t,.45+i*.05,.53+i*.05)*0.9,gen:1});});
+ const al=seg(t,.82,.92);
+ [4.6,16.6,19.5].forEach(l=>{const x=X(l)+27;g+=arr2(x,208,x,128,al,P);});
+ g+=tx(321,183,'cross-modality alignment',{c:P,fs:16,w:600,a:al});
+ return g;}},
+{t:"Quantifying and Evaluating Change",d:t=>{
+ let g='';
+ g+=card(20,70,120,fundus(3),{a:seg(t,0,.1),border:T})+tx(80,215,'visit 1',{a:seg(t,0,.1)});
+ g+=card(170,70,120,`<g transform="translate(1.5,1)">${fundus(7,{bright:1})}</g>`,{a:seg(t,.08,.18),border:T})+tx(230,215,'visit 2',{a:seg(t,.08,.18)})+tx(230,231,'(different camera settings)',{fs:11,a:seg(t,.08,.18)});
+ g+=arr(300,130,330,130,seg(t,.2,.28));
+ const da=seg(t,.25,.4),nf=0.45;
+ g+=card(340,40,180,diffmap(nf),{a:da,gen:1})+tx(430,242,'difference map',{a:da});
+ const lx=340+40*180/54,ly=40+20*180/54;
+ g+=arr(536,124,lx+16,ly+4,da,G)+tx(540,128,'true progression',{anc:'start',c:G,w:600,fs:13,a:da});
+ return g;}}
+];
+window.LTshot=i=>`<svg class="shot" viewBox="0 10 680 300" role="img" aria-label="${scenes[i].t}: illustration">${scenes[i].d(1)}</svg>`;
+const sc=document.getElementById('lt-sc'),dots=document.getElementById('lt-dots'),pp=document.getElementById('lt-pp');
+if(sc){
+const D=11000,HOLD=2500,N=scenes.length;
+dots.innerHTML=scenes.map((s,i)=>`<button type="button" data-i="${i}" aria-label="Show topic ${i+1}: ${s.t}">${i+1}</button>`).join('');
+const btns=[...dots.querySelectorAll('button')];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const PAUSE='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><rect x="3" y="2" width="3.5" height="12" rx="1" fill="currentColor"/><rect x="9.5" y="2" width="3.5" height="12" rx="1" fill="currentColor"/></svg>',PLAY='<svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 2.5v11l9.5-5.5z" fill="currentColor"/></svg>';
+let cur=0,start=performance.now(),paused=reduce,pauseT=reduce?D-1:0,last=-1;
+pp.innerHTML=paused?PLAY:PAUSE;pp.setAttribute('aria-label',paused?'Play':'Pause');
+function show(i,lt){const fade=Math.min(seg(lt,0,400),1-seg(lt,D-500,D));
+ if(i!==last){btns.forEach((b,k)=>b.classList.toggle('on',k==i));last=i;}
+ const tt=cl(lt/(D-HOLD));
+ sc.innerHTML=scenes[i].d(tt)+tx(340,334,scenes[i].t,{c:'var(--hl)',fs:18,w:600,ff:'Newsreader,Georgia,serif'});sc.setAttribute('opacity',paused?1:fade.toFixed(2));}
+function f(now){let lt=paused?pauseT:now-start;if(lt>=D){cur=(cur+1)%N;start=now;lt=0;}show(cur,lt);requestAnimationFrame(f);}
+btns.forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;start=performance.now();if(paused)pauseT=D-1;last=-1;}));
+pp.addEventListener('click',()=>{if(paused){paused=false;start=performance.now()-pauseT;pp.innerHTML=PAUSE;pp.setAttribute('aria-label','Pause');}else{paused=true;pauseT=Math.min(performance.now()-start,D-1);pp.innerHTML=PLAY;pp.setAttribute('aria-label','Play');}});
+requestAnimationFrame(f);
+}
+}
+
+</script>
+<script>
+{
+const topics=[
+ ["Generative and Predictive Modelling of Spatio-temporal Dynamics","Modelling how anatomy and physiology evolve may require going beyond standard video generation. We invite contributions leveraging diffusion transformers, flow matching, neural ODEs/SDEs, and JEPA-style world models for <span class='hl'>forecasting and interpolating 3D+time medical sequences</span>. The topic also covers deformation-based geometric models and intervention-conditioned synthesis for counterfactual clinical planning. <span>Generative models are of interest here as tools to forecast and simulate disease evolution.</span>","M6 34 C14 30 18 14 26 18 S36 8 40 6"],
+ ["Physics-informed neural networks and hybrid models","Purely data-driven models may produce forecasts that look realistic but are physically or biologically implausible. Embedding prior knowledge can guide models when extrapolating across and beyond the observed time points and provide predictions with a direct clinical meaning. This topic covers approaches that <span class='hl'>inform learning with mechanistic models of biological and physiological dynamics</span>. Examples include physics-informed neural networks and hybrid models that couple learned components with established formulations such as tumor growth laws, reaction-diffusion, biomechanical, pharmacokinetic/pharmacodynamic and radiobiological models.","M6 36 C16 36 20 8 40 8"],
+ ["Learning Representations of Change","One challenge is to design latent spaces in which subtle progression remains learnable, that may counteract the invariance bias often associated with pre-trained visual encoders. This topic includes representation autoencoders, dedicated temporal pre-training strategies, and methods for assessing whether <span class='hl'>learned representations effectively capture longitudinal clinical dynamics</span> rather than just static semantics.","M8 30 L20 22 L30 26 L40 12"],
+ ["Learning from Sparse and Irregular Trajectories","Longitudinal medical data often violate the assumption of regularly spaced time points. This topic addresses continuous-time models designed to learn from irregularly scheduled visits and missing intermediate observations. Attention is given to <span class='hl'>temporal consistency and cross-modal alignment</span> when reconstructing a continuous evolution from fragmented clinical sequences.","M6 30 Q22 30 26 20 T40 10"],
+ ["Quantifying and Evaluating Change","Forecasts and reconstructions are valuable only if change can be measured reliably. This topic includes metrics for clinically relevant change that <span class='hl'>distinguish true progression from acquisition and registration noise</span>; calibrated probabilistic forecasts that account for the fact that each patient has only one observed trajectory; and evaluation protocols that prevent temporal leakage and assess generalization through external validation. Contributions examining when causal and counterfactual conclusions can be reliably drawn from observational longitudinal data are also welcome.","M6 24 L40 24 M23 8 L23 40"]
+];
+const L=[[9,[13,22,31]],[22,[10,18,26,34]],[35,[17,27]]];
+let e='',n='';
+for(let k=0;k<2;k++)for(const y1 of L[k][1])for(const y2 of L[k+1][1])e+=`<line x1="${L[k][0]}" y1="${y1}" x2="${L[k+1][0]}" y2="${y2}"/>`;
+L.forEach((l,k)=>l[1].forEach(y=>n+=`<circle cx="${l[0]}" cy="${y}" r="3.1" fill="${k==2?'#ff6a4d':'#fff'}"/>`));
+const icon=`<svg viewBox="0 0 44 44" aria-hidden="true"><rect x="1" y="1" width="42" height="42" rx="10" fill="var(--teal)"/><g stroke="#fff" stroke-opacity=".55" stroke-width="1">${e}</g>${n}</svg>`;
+document.getElementById('topics').innerHTML=topics.map((t,i)=>`<div class="topic">${icon}<div><h3>${t[0]}</h3><p>${t[1]}</p>${window.LTshot?LTshot(i):''}</div></div>`).join('');
+
+const orgs=[
+ ["Giulia Romoli","GR","Department of Diagnostics and Intervention, Umeå University, Sweden","giulia.romoli@umu.se","Giulia Romoli is a postdoctoral researcher at the Department of Diagnostics and Intervention at Umeå University, Sweden. Her research focuses on deep generative and predictive models applied to multimodal medical data, with particular emphasis on lung cancer."],
+ ["Daniele Ravì","DR","Department of Mathematics and Computer Science, University of Messina, Italy","daniele.ravi@unime.it","Daniele Ravì is an Associate Professor of Computer Science at the University of Messina, Italy, where he leads the AI-HealthLab. His research focuses on generative AI, spatiotemporal modelling, and disease progression in medical imaging. He is the Principal Investigator of the NeuroTwin project, which develops AI-powered digital twins and generative architectures to simulate longitudinal trajectories of neurodegenerative diseases directly from clinical brain MRI."],
+ ["Filippo Ruffini","FR","Department of Diagnostics and Intervention, Umeå University, Sweden","filippo.ruffini@umu.se","Filippo Ruffini is a postdoctoral researcher at the Department of Diagnostics and Intervention at Umeå University, Sweden. His research focuses on trustworthy multimodal AI for oncology, with particular emphasis on lung cancer."]
+];
+document.getElementById('orgs').innerHTML=orgs.map(o=>`<div class="org"><div class="av">${o[1]}</div><h3>${o[0]}</h3><a href="mailto:${o[3]}">${o[3]}</a><p style="margin-top:10px">${o[4]}</p></div>`).join('');
+
+const pc=[
+ ["Arash Saboori","Dept. of Diagnostics and Intervention","Umeå University, Sweden"],
+ ["Emil Eriksson","Dept. of Applied Physics and Electronics","Umeå University, Sweden"],
+ ["Roya Ghasemigarjan","Dept. of Community Medicine and Rehabilitation","Umeå University, Sweden"],
+ ["Loïs Vanhée","Dept. of Computer Science","Umeå University, Sweden"],
+ ["Alessia Rondinella","Dept. of Mathematics and Computer Science","University of Messina, Italy"],
+ ["Antonio Scardace","Dept. of Mathematics and Computer Science","University of Messina, Italy"],
+ ["Mattia Litrico","Dept. of Mathematics and Computer Science","University of Catania, Italy"],
+ ["Francesco Guarnera","Dept. of Mathematics and Computer Science","University of Catania, Italy"]
+];
+document.getElementById('pcrows').innerHTML=pc.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+
+}
+</script>
+</body>
+</html>
