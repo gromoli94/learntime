@@ -157,7 +157,7 @@ footer a{color:var(--deep)}
  <div class="wrap">
   <p class="lead" style="max-width:none;margin-bottom:28px">The focus of LearnTIME is <span style="color:var(--hl);font-weight:600">longitudinal disease modelling</span>: representing how the condition of a patient evolves, forecasting its future course, and translating these forecasts into support for clinical decisions.</p>
   <div class="anim">
-   <svg viewBox="0 0 680 362" role="img" aria-label="Animated illustration of the five LearnTIME topics"><g id="lt-sc"></g></svg>
+   <svg viewBox="0 10 680 334" role="img" aria-label="Animated illustration of the five LearnTIME topics"><g id="lt-sc"></g></svg>
    <div class="actl"><button type="button" id="lt-pp" aria-label="Pause"></button><div id="lt-dots"></div></div>
   </div>
   <h2>Scope and Objectives</h2>
@@ -222,7 +222,7 @@ footer a{color:var(--deep)}
 
 <script>
 {
-const T="#0d5c63",C="#ff6a4d",G="#2f9e5a",P="#7b4fc9",DK="#10181b",GR="#5b6a70",LT="#c9d3d6",TX="var(--ink)",T2="var(--mute)";
+const T="#0d5c63",C="#ff6a4d",G="#2f9e5a",P="#b8326a",DK="#10181b",GR="#5b6a70",LT="#c9d3d6",TX="var(--ink)",T2="var(--mute)";
 const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),seg=(t,a,b)=>cl((t-a)/(b-a));
 const mix=(h1,h2,k)=>{const p=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));const a=p(h1),b=p(h2);return '#'+a.map((v,i)=>Math.round(v+(b[i]-v)*k).toString(16).padStart(2,'0')).join('');};
 const F=`<rect width="54" height="54" rx="6" fill="${DK}"/>`;
@@ -314,7 +314,7 @@ const scenes=[
  [2,4.6,10.2,14,16.6,19.5].forEach((m,i)=>{g+=card(X(m)+8,84,38,fib(m/22),{a:seg(t,.45+i*.05,.53+i*.05)*0.9,gen:1});});
  const al=seg(t,.82,.92);
  [4.6,16.6,19.5].forEach(l=>{const x=X(l)+27;g+=arr2(x,208,x,128,al,P);});
- g+=tx(321,183,'cross-modal alignment',{c:P,fs:16,w:600,a:al});
+ g+=tx(321,183,'cross-modality alignment',{c:P,fs:16,w:600,a:al});
  return g;}},
 {t:"Quantifying and Evaluating Change",d:t=>{
  let g='';
@@ -327,7 +327,7 @@ const scenes=[
  g+=arr(536,124,lx+16,ly+4,da,G)+tx(540,128,'true progression',{anc:'start',c:G,w:600,fs:13,a:da});
  return g;}}
 ];
-window.LTshot=i=>`<svg class="shot" viewBox="0 0 680 330" role="img" aria-label="${scenes[i].t}: illustration">${legend(1)}<g transform="translate(0,26)">${scenes[i].d(1)}</g></svg>`;
+window.LTshot=i=>`<svg class="shot" viewBox="0 10 680 300" role="img" aria-label="${scenes[i].t}: illustration">${scenes[i].d(1)}</svg>`;
 const sc=document.getElementById('lt-sc'),dots=document.getElementById('lt-dots'),pp=document.getElementById('lt-pp');
 if(sc){
 const D=11000,HOLD=2500,N=scenes.length;
@@ -340,7 +340,7 @@ pp.innerHTML=paused?PLAY:PAUSE;pp.setAttribute('aria-label',paused?'Play':'Pause
 function show(i,lt){const fade=Math.min(seg(lt,0,400),1-seg(lt,D-500,D));
  if(i!==last){btns.forEach((b,k)=>b.classList.toggle('on',k==i));last=i;}
  const tt=cl(lt/(D-HOLD));
- sc.innerHTML=legend(1)+`<g transform="translate(0,26)">${scenes[i].d(tt)}</g>`+tx(340,352,scenes[i].t,{c:'var(--hl)',fs:18,w:600,ff:'Newsreader,Georgia,serif'});sc.setAttribute('opacity',paused?1:fade.toFixed(2));}
+ sc.innerHTML=scenes[i].d(tt)+tx(340,334,scenes[i].t,{c:'var(--hl)',fs:18,w:600,ff:'Newsreader,Georgia,serif'});sc.setAttribute('opacity',paused?1:fade.toFixed(2));}
 function f(now){let lt=paused?pauseT:now-start;if(lt>=D){cur=(cur+1)%N;start=now;lt=0;}show(cur,lt);requestAnimationFrame(f);}
 btns.forEach(b=>b.addEventListener('click',()=>{cur=+b.dataset.i;start=performance.now();if(paused)pauseT=D-1;last=-1;}));
 pp.addEventListener('click',()=>{if(paused){paused=false;start=performance.now()-pauseT;pp.innerHTML=PAUSE;pp.setAttribute('aria-label','Pause');}else{paused=true;pauseT=Math.min(performance.now()-start,D-1);pp.innerHTML=PLAY;pp.setAttribute('aria-label','Play');}});
